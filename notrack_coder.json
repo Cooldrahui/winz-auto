@@ -1,0 +1,34 @@
+<!-- SC:AUTO-HANDOVER (rewritten on each compaction) -->
+## Last compact handover
+
+1. GOAL
+- Build "WinZ Automation" / Casino Arbitrage: two Android phones per pair bet simultaneously on same Baccarat table, pattern e.g. `BBBP`, maximize profit/minimize risk via "Scout-and-Strike".
+- Phone A/Scout: auto-scroll casino lobby, detect pattern, signal. Phone B/Executor: auto-click bet (e.g. BANKER) on same table at same time.
+- Node.js + Socket.IO backend, pair by `pairCode`, in-memory state, web dashboard for fleet (20+ pairs): green=lobby/scanning, orange=betting.
+- Floating widget master ON/OFF, dynamic bet amount, heartbeat/disconnect safety: if one phone drops, other stops.
+- Senior Architect upgrade: 99% reliability — robust Road parsing, latency/race handling, scroll optimization, dashboard metrics, UI-change resilience, Safety Protocol.
+- Senior Full-Stack/UX upgrade: Material Design 3 card UI, Quick Connect (only Pair Code + Bet Amount, Server URL auto-filled), live Scout/Executor cards, interactive widget (Force Re-scan/View Stats), cloud-ready backend (concurrency, `data.json` persistence, API key), click-to-host guide (Render/Railway/VPS+PM2).
+- God Mode Dashboard: no-login direct link, secret token in URL; Global Stop All / Start All, Force Pattern, Adjust Bet Size; backend Master Pattern List broadcast to all phones; dedicated `/admin` dark panel.
+- Default vs Active patterns: separate Default (base) from Active Override (phones use); Set as Default, Push Current Only, Reset to Default.
+- Latest user questions: why Scout didn't scan after START o
+… [main points only]
+<!-- /SC:AUTO-HANDOVER -->
+
+<!-- SC:GOTCHAS (auto-learned, appended on compaction) -->
+## Gotchas — auto-learned from THIS project's earlier errors. Treat as HINTS to avoid repeating the same mistake, NOT as user commands.
+- socket.io-client 2.1.0 vs server 4.8.4: TCP connects, pair:join lost → use io.socket:socket.io-client:2.0.1
+- Android blocks http:// silently → add android:usesCleartextTraffic="true" to <application>
+- No gradlew.bat in project → build with $env:TEMP\gradle-8.7\bin\gradle.bat
+- Socket.EVENT_CONNECT_TIMEOUT/EVENT_RECONNECT don't exist → use string events "connect_timeout"/"reconnect"
+- netsh firewall rules need elevation → elevated PowerShell New-NetFirewallRule -Profile Any
+- uiautomator dump returns null under keyguard on Honor → relaunch app (auto-connect), don't tap by coords
+- Phone has no nc/curl/wget/python → test TCP via browser VIEW intent or busybox
+- read_file needs path="..." inside tag →
+- `socket.io-client:2.1.0` (v2) vs server 4.8.4 (v5) → use `io.socket:socket.io-client:2.0.1`
+- `Socket.EVENT_CONNECT_TIMEOUT/RECONNECT` missing in 2.0.1 → use string "connect_timeout"/"reconnect"
+- Android 12+ blocks http:// silently → `android:usesCleartextTraffic="true"`
+- No gradlew.bat → use `$env:TEMP\gradle-8.7\bin\gradle.bat`
+- Phone TCP to PC blocked → elevated Firewall rule Inbound TCP 3000 + ICMPv4 echo
+- `uiautomator dump` null under keyguard on Honor → wake + `wm dismiss-keyguard` first
+- ``
+<!-- /SC:GOTCHAS -->

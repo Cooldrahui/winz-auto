@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Auto Auto · Fleet console</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script defer src="/socket.io/socket.io.js"></script>
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M6 4.8a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.8l-12 7.2a1 1 0 0 1-1.5-.9Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="stop" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="phone" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="2.5" />
+        <path d="M11 18.5h2" />
+      </symbol>
+      <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4.5 18 3-9H22" /></symbol>
+      <symbol id="controls" viewBox="0 0 24 24">
+        <path d="M3 7h5m5 0h8M3 17h9m5 0h4" />
+        <circle cx="10.5" cy="7" r="2.5" />
+        <circle cx="14.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M9 4H4v16h5m0-8h12m-5-5 5 5-5 5" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+      <symbol id="remove" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="broadcast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+        <path
+          d="M7.7 7.7a6 6 0 0 0 0 8.6M4.9 5a10 10 0 0 0 0 14m11.4-2.7a6 6 0 0 0 0-8.6M19 19a10 10 0 0 0 0-14"
+        />
+      </symbol>
+    </svg>
+
+    <main id="signin">
+      <div class="gate">
+        <section class="art" aria-label="Auto Auto baccarat simulator">
+          <div class="brand"><img src="/mark.svg" width="38" height="38" alt="" />Auto Auto</div>
+          <div class="road" aria-hidden="true"></div>
+          <div class="eyebrow">Baccarat simulator</div>
+        </section>
+        <form id="login">
+          <h1>Fleet console</h1>
+          <p>Enter the admin key for your controller.</p>
+          <label for="key">Admin key</label>
+          <input
+            type="password"
+            id="key"
+            maxlength="128"
+            autocomplete="current-password"
+            placeholder="Paste your admin key"
+            required
+          />
+          <button class="primary" id="join">
+            Connect<svg><use href="#arrow" /></svg>
+          </button>
+          <p id="login-error" role="alert"></p>
+          <p class="hint">Run <code>npm run keys</code> on the server to find your key.</p>
+        </form>
+      </div>
+    </main>
+
+    <div id="console" hidden>
+      <header>
+        <div class="wrap topbar">
+          <div class="brand"><img src="/mark.svg" width="36" height="36" alt="" />Auto Auto</div>
+          <span class="badge">Demo</span>
+          <span id="connection" class="indicator">Connected</span>
+          <button id="logout" class="plain" aria-label="Sign out">
+            <svg><use href="#exit" /></svg><span>Sign out</span>
+          </button>
+        </div>
+      </header>
+      <main class="wrap">
+        <section class="overview">
+          <div>
+            <div class="line">
+              <h1>Fleet overview</h1>
+              <span id="mode" class="pill">Stopped</span>
+            </div>
+            <p id="summary"></p>
+          </div>
+          <div class="actions">
+            <button id="start" class="primary">
+              <svg><use href="#play" /></svg>Global start
+            </button>
+            <button id="halt" class="danger">
+              <svg><use href="#stop" /></svg>Global stop
+            </button>
+          </div>
+        </section>
+        <div id="notice" role="status" hidden></div>
+        <div class="layout">
+          <div class="monitor">
+            <section class="panel devices">
+              <div class="panel-heading">
+                <h2>
+                  <svg><use href="#phone" /></svg>Devices <span class="count" id="device-count"></span>
+                </h2>
+                <select id="filter" aria-label="Filter devices">
+                  <option value="all">All devices</option>
+                  <option value="online">Online</option>
+                  <option value="offline">Offline</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table aria-label="Device status">
+                  <thead>
+                    <tr>
+                      <th>Device</th>
+                      <th>Connection</th>
+                      <th>Service</th>
+                      <th>Last bet</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fleet"></tbody>
+                </table>
+                <div class="empty" id="empty">
+                  <svg><use href="#phone" /></svg><strong id="empty-title">No devices yet</strong>
+                  <p id="empty-text">Connect an Android device with the device key.</p>
+                </div>
+              </div>
+            </section>
+            <section class="panel activity">
+              <div class="panel-heading">
+                <h2>
+                  <svg><use href="#pulse" /></svg>Recent activity
+                </h2>
+                <span class="muted">Local time</span>
+              </div>
+              <ol id="events" aria-label="Most recent events first"></ol>
+            </section>
+          </div>
+
+          <form class="panel settings" id="settings">
+            <div class="panel-heading">
+              <h2>
+                <svg><use href="#controls" /></svg>Master settings
+              </h2>
+              <span class="version" id="revision"></span>
+            </div>
+            <div class="fields">
+              <div class="line">
+                <h3>Default patterns</h3>
+                <button type="button" class="plain add" id="add">
+                  <svg><use href="#plus" /></svg>Add pattern
+                </button>
+              </div>
+              <p class="hint">
+                Match the latest results, oldest to newest. The longest matching pattern wins.
+              </p>
+              <div class="legend">
+                <span><i class="b">B</i> Banker</span><span><i class="p">P</i> Player</span
+                ><span><i class="t">T</i> Tie</span>
+              </div>
+              <div class="rule heads" aria-hidden="true">
+                <span>Sequence</span><span></span><span>Bet on</span>
+              </div>
+              <div id="patterns"></div>
+              <div class="stake">
+                <label for="size">Global bet size</label>
+                <div class="unit">
+                  <input
+                    type="number"
+                    min="1"
+                    max="10000"
+                    step="1"
+                    id="size"
+                    inputmode="numeric"
+                    required
+                  /><span>credits</span>
+                </div>
+              </div>
+              <div id="edit-warning" role="alert" hidden>
+                Settings changed elsewhere.
+                <button class="plain" type="button" id="reload">Load latest</button>
+              </div>
+              <button type="submit" class="primary" id="save">
+                <svg><use href="#broadcast" /></svg>Save &amp; broadcast
+              </button>
+              <p id="edit-state" role="status"></p>
+            </div>
+          </form>
+        </div>
+      </main>
+      <footer class="wrap">Auto Auto &nbsp; / &nbsp; Simulated credits only</footer>
+    </div>
+
+    <template id="pattern">
+      <div class="rule">
+        <div class="sequence">
+          <input
+            type="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="BBBP"
+            maxlength="12"
+            required
+            pattern="[BbPpTt]{1,12}"
+            title="Use 1–12 B, P or T results"
+          />
+          <div class="chips" aria-hidden="true"></div>
+        </div>
+        <svg><use href="#arrow" /></svg>
+        <select>
+          <option value="PLAYER">Player</option>
+          <option value="BANKER">Banker</option>
+          <option value="TIE">Tie</option>
+        </select>
+        <button type="button" class="plain remove" title="Remove pattern">
+          <svg><use href="#remove" /></svg>
+        </button>
+      </div>
+    </template>
+  </body>
+</html>

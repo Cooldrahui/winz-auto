@@ -1,0 +1,16 @@
+node_modules/
+data/
+.env
+*.log
+coverage/
+.test-artifacts/
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/local.properties
+android/.idea/
+*.jks
+*.keystore
+*.iml
+dist/
+apks/

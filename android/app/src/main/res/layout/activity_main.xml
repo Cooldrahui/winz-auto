@@ -1,0 +1,48 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp" android:focusableInTouchMode="true">
+        <TextView style="@style/Heading" android:text="@string/app_name" android:textSize="28sp"
+            android:gravity="center_vertical" android:drawableStart="@drawable/app_icon" android:drawablePadding="12dp" />
+        <TextView style="@style/Label" android:text="@string/subtitle" />
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Heading" android:text="@string/controller" />
+            <TextView style="@style/Label" android:id="@+id/status" android:textColor="#096750" />
+            <TextView style="@style/Label" android:text="@string/server_url" android:labelFor="@id/server" />
+            <EditText style="@style/Field" android:id="@+id/server" android:inputType="textUri" android:maxLength="512"
+                android:importantForAutofill="no" />
+            <TextView style="@style/Label" android:text="@string/device_name" android:labelFor="@id/name" />
+            <EditText style="@style/Field" android:id="@+id/name" android:inputType="textNoSuggestions" android:maxLength="40"
+                android:importantForAutofill="no" />
+            <TextView style="@style/Label" android:text="@string/device_key" android:labelFor="@id/key" />
+            <EditText style="@style/Field" android:id="@+id/key" android:inputType="textPassword"
+                android:importantForAutofill="no" android:saveEnabled="false" android:hint="@string/paste_key" android:maxLength="128" />
+            <TextView style="@style/Label" android:text="Pair code (same on both phones)" android:labelFor="@id/pair" />
+            <EditText style="@style/Field" android:id="@+id/pair" android:inputType="textNoSuggestions" android:maxLength="32"
+                android:hint="PAIR-1" />
+            <TextView style="@style/Label" android:text="Role (Phone A = SCOUT, Phone B = EXECUTOR)" android:labelFor="@id/role" />
+            <Spinner style="@style/Field" android:id="@+id/role" />
+            <LinearLayout style="@style/Row">
+                <Button style="@style/HalfButton" android:id="@+id/connect" android:text="@string/connect"
+                    android:backgroundTint="#096750" android:textColor="#FFFFFF" android:background="@android:drawable/btn_default" />
+                <Button style="@style/HalfButton" android:id="@+id/disconnect" android:text="@string/disconnect"
+                    android:textColor="#AE3440" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Heading" android:text="@string/permission_title" />
+            <TextView style="@style/Label" android:text="@string/permission_notice" />
+            <Button style="@style/Field" android:id="@+id/accessibility" android:text="@string/accessibility" />
+            <TextView style="@style/Label" android:id="@+id/battery_status" android:gravity="center" />
+            <Button style="@style/Field" android:id="@+id/battery" android:text="@string/battery" />
+        </LinearLayout>
+        <LinearLayout style="@style/Card">
+            <TextView style="@style/Heading" android:text="@string/venues" />
+            <TextView style="@style/Label" android:text="@string/demo_note" />
+            <LinearLayout style="@style/Row">
+                <Button style="@style/HalfButton" android:id="@+id/atlas" android:text="@string/atlas" />
+                <Button style="@style/HalfButton" android:id="@+id/reef" android:text="@string/reef" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

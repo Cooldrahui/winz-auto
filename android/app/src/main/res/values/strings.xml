@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Auto Auto</string>
+    <string name="service_label">Auto Auto demo</string>
+    <string name="service_description">Reads Atlas Demo and Reef Demo tables, scrolls the lobby and presses the configured simulated credit buttons. Sends device status and simulated bet receipts to your controller.</string>
+    <string name="subtitle">Baccarat simulator · Device setup</string>
+    <string name="controller">Controller</string>
+    <string name="server_url">Server URL</string>
+    <string name="device_name">Device name</string>
+    <string name="device_key">Device key</string>
+    <string name="paste_key">Paste the device key</string>
+    <string name="connect">Save &amp; connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="permission_title">Android settings</string>
+    <string name="permission_notice">Enable Auto Auto demo to scroll and click in the two demo apps. Your controller receives device status and simulated bet receipts.</string>
+    <string name="accessibility">Accessibility settings</string>
+    <string name="battery">Battery settings</string>
+    <string name="venues">Demo lobbies</string>
+    <string name="atlas">Open Atlas</string>
+    <string name="reef">Open Reef</string>
+    <string name="demo_note">Leave a lobby visible and the device unlocked. Simulated credits only.</string>
+    <string name="missing_venue">Install the matching %1$s Demo APK first.</string>
+    <string name="bad_url">Use an HTTPS origin or local HTTP on 127.0.0.1, localhost or 10.0.2.2.</string>
+    <string name="bad_name">Use 1–40 letters, digits, spaces, dots, underscores or hyphens. Start with a letter or digit.</string>
+    <string name="bad_key">Paste the 24–128 character device key from the server.</string>
+    <string name="keystore_failure">Unable to store this key. Unlock your device and try again.</string>
+    <string name="missing_settings">Open Android settings manually on this device.</string>
+    <string name="accessibility_off">Enable Auto Auto demo in Accessibility settings.</string>
+    <string name="battery_unrestricted">Battery optimization exemption enabled</string>
+    <string name="battery_normal">Battery optimization active</string>
+</resources>

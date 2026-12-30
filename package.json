@@ -1,0 +1,25 @@
+{
+  "name": "auto-auto",
+  "version": "1.0.0",
+  "description": "Local fleet controller for two simulated baccarat lobbies",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "keys": "node server.js --keys",
+    "android:build": "node scripts/android.mjs build",
+    "android:install": "node scripts/android.mjs install",
+    "test": "node --test test/server.test.js",
+    "test:ui": "node test/dashboard.mjs",
+    "test:android": "node test/android.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "socket.io": "4.8.4"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "socket.io-client": "4.8.4"
+  }
+}

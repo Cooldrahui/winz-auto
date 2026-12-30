@@ -1,0 +1,14 @@
+<resources>
+    <string name="simulation">SIMULATED CREDITS</string>
+    <string name="stake">Stake</string>
+    <string name="round">Round %1$d</string>
+    <string name="next">Next round</string>
+    <string name="table">Table %1$s</string>
+    <string name="bad_amount">Use 1–10,000 credits</string>
+    <string name="open">Open</string>
+    <string name="receipt">%1$s · %2$s cr</string>
+    <style name="LobbyTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#176A56</item>
+        <item name="android:windowBackground">#F4F7F6</item>
+    </style>
+</resources>

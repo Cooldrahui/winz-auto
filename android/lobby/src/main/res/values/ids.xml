@@ -1,0 +1,12 @@
+<resources>
+    <item type="id" name="lobby_scroll"/>
+    <item type="id" name="stake"/>
+    <item type="id" name="table"/>
+    <item type="id" name="status"/>
+    <item type="id" name="road"/>
+    <item type="id" name="beads"/>
+    <item type="id" name="bet_player"/>
+    <item type="id" name="bet_banker"/>
+    <item type="id" name="bet_tie"/>
+    <item type="id" name="advance"/>
+</resources>
